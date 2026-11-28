@@ -2,7 +2,7 @@
 
 M.O.T. is a self-hosted operations desk that turns messages, agent activity, and loose obligations into durable tickets. It gives one operator a searchable history of what arrived, what changed, and what still needs attention.
 
-This repository is a public-safe view of a system in active use at [Novadiem Studio](https://novadiem.com). It includes the application, architectural decisions, and tests, but no production data, personal routing rules, credentials, or deployment details.
+M.O.T. was retired at [Novadiem Studio](https://novadiem.com) on 2026-11-21. [rheoStream Current](https://github.com/rheos/rheostream/tree/main/modules/current) is now the work tracker. This repository preserves the application, architectural decisions and tests for inspection. It contains no production data, personal routing rules, credentials or deployment details.
 
 ## What it does
 
@@ -10,8 +10,8 @@ This repository is a public-safe view of a system in active use at [Novadiem Stu
 - Provides a single-user triage interface built with the Next.js App Router
 - Stores data locally in SQLite with Drizzle migrations, WAL mode, FTS5 search, and backup hooks
 - Exposes JSON-RPC tools so agents and automations can read and update tickets
-- Maintains a memory layer for conversation logs, session digests, an entity/procedural graph, and hybrid keyword/vector retrieval — see [docs/memory-architecture.md](docs/memory-architecture.md) for how it's put together
-- Monitors itself: scheduled jobs that fail, and a running build that has fallen behind its branch, raise a ticket instead of going unnoticed
+- Maintains a memory layer for conversation logs, session digests, an entity/procedural graph, and hybrid keyword/vector retrieval; see [docs/memory-architecture.md](docs/memory-architecture.md) for how it's put together
+- Raises a ticket when a scheduled job fails or the running build falls behind its branch
 - Tests integration and end-to-end behavior against real SQLite databases
 
 ## Architecture
